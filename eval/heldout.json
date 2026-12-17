@@ -1,0 +1,66 @@
+{
+  "_about": "Test set 3, written after the split rule was chosen and never used to tune it: ten sellers who list two products in one sentence, in English, Hinglish, Hindi, Tamil and Bengali. A sentence counts as found at k when the top k items include a match for each product's pattern.",
+  "langs": ["en", "hinglish", "hi", "ta", "bn"],
+  "sellers": [
+    {"gold": ["chair", "\\btables?\\b"], "texts": [
+      "We make office chairs and steel tables",
+      "Hum office chair aur steel table banate hain",
+      "हम ऑफिस कुर्सियाँ और स्टील की मेज़ बनाते हैं",
+      "நாங்கள் அலுவலக நாற்காலிகள் மற்றும் எஃகு மேசைகள் தயாரிக்கிறோம்",
+      "আমরা অফিসের চেয়ার এবং স্টিলের টেবিল তৈরি করি"]},
+    {"gold": ["\\bled\\b", "\\bfans?\\b"], "texts": [
+      "We supply LED lights and ceiling fans",
+      "Hum LED light aur ceiling fan supply karte hain",
+      "हम एलईडी लाइट और सीलिंग पंखे सप्लाई करते हैं",
+      "நாங்கள் எல்இடி விளக்குகள் மற்றும் சீலிங் மின்விசிறிகள் வழங்குகிறோம்",
+      "আমরা এলইডি লাইট এবং সিলিং ফ্যান সরবরাহ করি"]},
+    {"gold": ["toner|cartridge", "a4 paper|copier paper|copy paper|paper ream|printing paper|a4 size paper|xerox paper"], "texts": [
+      "We sell printer toner cartridges and A4 paper",
+      "Hum printer toner cartridge aur A4 paper bechte hain",
+      "हम प्रिंटर टोनर कार्ट्रिज और A4 कागज़ बेचते हैं",
+      "நாங்கள் பிரிண்டர் டோனர் கார்ட்ரிட்ஜ் மற்றும் A4 காகிதம் விற்கிறோம்",
+      "আমরা প্রিন্টারের টোনার কার্ট্রিজ এবং A4 কাগজ বিক্রি করি"]},
+    {"gold": ["bandage|gauze", "syringe"], "texts": [
+      "We manufacture bandages and disposable syringes",
+      "Hum bandage aur disposable syringe banate hain",
+      "हम पट्टियाँ और डिस्पोज़ेबल सिरिंज बनाते हैं",
+      "நாங்கள் கட்டுத்துணிகள் மற்றும் ஒருமுறை பயன்படுத்தும் சிரிஞ்ச்கள் தயாரிக்கிறோம்",
+      "আমরা ব্যান্ডেজ এবং ডিসপোজেবল সিরিঞ্জ তৈরি করি"]},
+    {"gold": ["cctv|camera", "biometric|attendance"], "texts": [
+      "We install CCTV cameras and biometric attendance machines",
+      "Hum CCTV camera aur biometric attendance machine lagate hain",
+      "हम सीसीटीवी कैमरे और बायोमेट्रिक हाज़िरी मशीनें लगाते हैं",
+      "நாங்கள் சிசிடிவி கேமராக்கள் மற்றும் பயோமெட்ரிக் வருகைப் பதிவு இயந்திரங்கள் பொருத்துகிறோம்",
+      "আমরা সিসিটিভি ক্যামেরা এবং বায়োমেট্রিক হাজিরা মেশিন বসাই"]},
+    {"gold": ["computer|desktop", "printer"], "texts": [
+      "We deal in desktop computers and laser printers",
+      "Hum desktop computer aur laser printer ka kaam karte hain",
+      "हम डेस्कटॉप कंप्यूटर और लेज़र प्रिंटर बेचते हैं",
+      "நாங்கள் டெஸ்க்டாப் கணினிகள் மற்றும் லேசர் பிரிண்டர்கள் விற்கிறோம்",
+      "আমরা ডেস্কটপ কম্পিউটার এবং লেজার প্রিন্টার বিক্রি করি"]},
+    {"gold": ["saniti[sz]er", "phenyl|floor clean"], "texts": [
+      "We make hand sanitizer and phenyl",
+      "Hum hand sanitizer aur phenyl banate hain",
+      "हम हैंड सैनिटाइज़र और फिनाइल बनाते हैं",
+      "நாங்கள் கை சுத்திகரிப்பான் மற்றும் பினாயில் தயாரிக்கிறோம்",
+      "আমরা হ্যান্ড স্যানিটাইজার এবং ফিনাইল তৈরি করি"]},
+    {"gold": ["tarpaulin|tirpal", "\\btents?\\b"], "texts": [
+      "We supply tarpaulins and tents",
+      "Hum tirpal aur tent supply karte hain",
+      "हम तिरपाल और टेंट सप्लाई करते हैं",
+      "நாங்கள் தார்ப்பாய்கள் மற்றும் கூடாரங்கள் வழங்குகிறோம்",
+      "আমরা ত্রিপল এবং তাঁবু সরবরাহ করি"]},
+    {"gold": ["purifier|\\bro\\b", "cooler"], "texts": [
+      "We sell water purifiers and water coolers",
+      "Hum water purifier aur water cooler bechte hain",
+      "हम वॉटर प्यूरीफायर और वॉटर कूलर बेचते हैं",
+      "நாங்கள் நீர் சுத்திகரிப்பான்கள் மற்றும் நீர் குளிர்விப்பான்கள் விற்கிறோம்",
+      "আমরা ওয়াটার পিউরিফায়ার এবং ওয়াটার কুলার বিক্রি করি"]},
+    {"gold": ["football", "cricket"], "texts": [
+      "We make footballs and cricket bats",
+      "Hum football aur cricket bat banate hain",
+      "हम फ़ुटबॉल और क्रिकेट बैट बनाते हैं",
+      "நாங்கள் கால்பந்துகள் மற்றும் கிரிக்கெட் மட்டைகள் தயாரிக்கிறோம்",
+      "আমরা ফুটবল এবং ক্রিকেট ব্যাট তৈরি করি"]}
+  ]
+}

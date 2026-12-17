@@ -1,0 +1,5 @@
+numpy
+pymupdf==1.28.0
+certifi
+rank-bm25  # evaluation baseline only
+pytest  # tests only

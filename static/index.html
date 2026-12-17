@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PakkaBid Khoj: find government tenders in your own language</title>
+<meta name="description" content="Describe what you make in any Indian language and see the GeM tenders that ask for it, with whether you can bid.">
+<link rel="icon" href="/img/icon.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="top">
+    <a class="brand" href="/"><img class="brand-logo" src="/img/logo.svg" alt="PakkaBid"><span class="khoj">Khoj</span></a>
+    <span class="engine">Search by Param 2 Embedding</span>
+    <select id="ui-lang" class="lang" aria-label="Language"></select>
+  </div>
+</header>
+
+<main class="page">
+  <section class="ask" aria-labelledby="ask-h">
+    <h1 id="ask-h" data-t="ask"></h1>
+    <p class="lede" id="lede"></p>
+
+    <form id="ask-form">
+      <label for="q" class="eyebrow" data-t="what"></label>
+      <textarea id="q" rows="3" required></textarea>
+      <div class="chips" id="chips" aria-label="Examples"></div>
+
+      <fieldset class="firm">
+        <legend class="eyebrow" data-t="firm"></legend>
+        <label class="tog"><input type="checkbox" id="is_mse" checked> <span data-t="mse"></span></label>
+        <label class="tog"><input type="checkbox" id="is_oem" checked> <span data-t="oem"></span></label>
+        <label class="tog"><input type="checkbox" id="is_startup"> <span data-t="startup"></span></label>
+        <label class="num"><span data-t="turnover"></span> <span class="in"><input type="number" id="turnover" value="40" min="0" step="1"> <span data-t="lakh"></span></span></label>
+        <label class="num"><span data-t="years"></span> <span class="in"><input type="number" id="years" value="2" min="0" step="1"></span></label>
+        <label class="num"><span data-t="qty"></span> <span class="in"><input type="number" id="qty" value="200" min="0" step="1"></span></label>
+        <label class="num"><span data-t="local"></span> <span class="in"><input type="number" id="local" value="60" min="0" max="100" step="1"> %</span></label>
+        <label class="tog"><input type="checkbox" id="has_bis"> <span data-t="bis"></span></label>
+      </fieldset>
+
+      <div class="go">
+        <div class="filters">
+          <label class="tog"><input type="checkbox" id="only_open" checked> <span data-t="open"></span></label>
+          <label class="tog"><input type="checkbox" id="can_bid"> <span data-t="can_bid"></span></label>
+          <label class="num"><span data-t="state"></span> <select id="state"><option value="" data-t="all"></option></select></label>
+        </div>
+        <button type="submit" class="btn" id="go" data-t="find"></button>
+      </div>
+    </form>
+  </section>
+
+
+  <section class="results" aria-live="polite" aria-labelledby="res-h">
+    <h2 id="res-h" class="res-h" hidden></h2>
+    <p id="warn" class="warn" hidden data-t="weak"></p>
+    <p id="summary" class="summary" hidden></p>
+    <a id="share" class="link share" hidden target="_blank" rel="noopener"></a>
+    <p id="status" class="status"></p>
+    <ol id="list" class="list"></ol>
+  </section>
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h" class="eyebrow" data-t="how"></h2>
+    <ol>
+      <li><b>1</b><span data-t="how1"></span></li>
+      <li><b>2</b><span data-t="how2"></span></li>
+      <li><b>3</b><span data-t="how3"></span></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span data-t="calls"></span>: <b id="calls">0</b> · <span id="model">param2-embedding</span> · <span id="facts"></span></p>
+  <p>The only AI model in this product is BharatGen's Param 2 Embedding. Eligibility comes from PakkaBid's written rules, no model. Tenders: public GeM bid documents, 6 to 16 Dec 2026.</p>
+</footer>
+
+<template id="row">
+  <li class="row">
+    <div class="row-main">
+      <div class="row-top"><span class="verdict"></span><span class="band"></span><span class="closes"></span><span class="where"></span></div>
+      <h3 class="item"></h3>
+      <p class="also"></p>
+      <p class="buyer"></p>
+      <p class="facts"></p>
+    </div>
+    <div class="row-act">
+      <button type="button" class="link why"></button>
+      <button type="button" class="link more"></button>
+      <a class="link gem" target="_blank" rel="noopener"></a>
+    </div>
+    <div class="checks" hidden><ul></ul><p class="note"></p></div>
+  </li>
+</template>
+<script src="/i18n.js"></script>
+<script src="/reasons.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

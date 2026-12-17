@@ -1,0 +1,36 @@
+<template>
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; src: url("assets/fonts/plex.woff2") format("woff2"); font-weight: 100 700; }
+    #root { position: absolute; inset: 0; background: #ffffff; font-family: "IBM Plex Sans", Inter, sans-serif; color: #161616; }
+    #num-bar { position: absolute; left: 0; top: 0; width: 1920px; height: 14px; background: #0f62fe; }
+    #num-h { position: absolute; left: 230px; top: 170px; width: 1460px; font-size: 56px; font-weight: 600; }
+    .num-row { position: absolute; left: 230px; width: 1460px; height: 120px; }
+    .num-label { position: absolute; left: 0; top: 0; font-size: 34px; color: #525252; }
+    .num-track { position: absolute; left: 0; top: 52px; width: 1200px; height: 56px; background: #f4f4f4; }
+    .num-fill { position: absolute; left: 0; top: 0; height: 56px; transform-origin: left center; }
+    .num-val { position: absolute; left: 1230px; top: 46px; font-size: 56px; font-weight: 600; }
+    #num-r1 { top: 320px; } #num-r2 { top: 480px; } #num-r3 { top: 690px; } #num-r4 { top: 850px; }
+    #num-f1 { width: 1164px; background: #0f62fe; } #num-f2 { width: 252px; background: #a8a8a8; }
+    #num-f3 { width: 1157px; background: #0f62fe; } #num-f4 { width: 4px; background: #a8a8a8; }
+    #num-h2 { position: absolute; left: 230px; top: 620px; font-size: 36px; font-weight: 600; color: #161616; }
+  </style>
+  <div id="root" data-composition-id="numbers" data-width="1920" data-height="1080">
+    <div id="num-bar"></div>
+    <div id="num-h">Right item in the top 5, on 216 seller sentences</div>
+    <div id="num-r1" class="num-row"><div class="num-label">Param 2 Embedding, 9 languages</div><div class="num-track"><div id="num-f1" class="num-fill"></div></div><div class="num-val">97%</div></div>
+    <div id="num-r2" class="num-row"><div class="num-label">Keyword search (BM25)</div><div class="num-track"><div id="num-f2" class="num-fill"></div></div><div class="num-val">21%</div></div>
+    <div id="num-h2" class="clip" data-start="2.6" data-duration="4.4">Only the 168 sentences in Indian scripts</div>
+    <div id="num-r3" class="num-row clip" data-start="2.6" data-duration="4.4"><div class="num-label">Param 2 Embedding</div><div class="num-track"><div id="num-f3" class="num-fill"></div></div><div class="num-val">96%</div></div>
+    <div id="num-r4" data-hold class="num-row clip" data-start="2.6" data-duration="4.4"><div class="num-label">Keyword search</div><div class="num-track"><div id="num-f4" class="num-fill"></div></div><div class="num-val">0%</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#num-h", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#num-f1", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.out" }, 0.4);
+    tl.fromTo("#num-f2", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.out" }, 0.7);
+    tl.fromTo("#num-h2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.6);
+    tl.fromTo("#num-f3", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.out" }, 2.9);
+    tl.fromTo("#num-f4", { scaleX: 0 }, { scaleX: 1, duration: 0.3 }, 3.2);
+    window.__timelines["numbers"] = tl;
+  </script>
+</template>

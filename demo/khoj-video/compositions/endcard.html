@@ -1,0 +1,27 @@
+<template>
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; src: url("assets/fonts/plex.woff2") format("woff2"); font-weight: 100 700; }
+    #root { position: absolute; inset: 0; background: #ffffff; font-family: "IBM Plex Sans", Inter, sans-serif; color: #161616; }
+    #end-bar { position: absolute; left: 0; top: 0; width: 1920px; height: 14px; background: #0f62fe; }
+    #end-name { position: absolute; left: 230px; top: 330px; font-size: 120px; font-weight: 600; letter-spacing: -0.02em; }
+    #end-blue { color: #0f62fe; }
+    #end-l1 { position: absolute; left: 236px; top: 500px; width: 1450px; font-size: 46px; color: #161616; }
+    #end-l2 { position: absolute; left: 236px; top: 600px; width: 1450px; font-size: 34px; color: #525252; }
+    #end-team { position: absolute; left: 236px; top: 820px; font-size: 30px; color: #6f6f6f; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="end-bar"></div>
+    <div id="end-name">PakkaBid <span id="end-blue">Khoj</span></div>
+    <div id="end-l1">Param 2 Embedding is the only AI model in it</div>
+    <div id="end-l2">7,552 GeM tenders, 11 page languages, a verdict with its reasons</div>
+    <div id="end-team">Team Vagabonds, IIM Mumbai | BharatGen Embeddathon, Techfest 2026</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#end-name", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo("#end-l1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.5);
+    tl.fromTo("#end-l2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.8);
+    tl.fromTo("#end-team", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.2);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
