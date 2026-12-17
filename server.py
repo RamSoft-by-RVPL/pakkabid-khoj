@@ -7,8 +7,10 @@ a search seen before reuses its stored vector. "More like this" and the eligibil
     .venv/bin/python server.py [port]
 """
 import gzip
+import hashlib
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -255,7 +257,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, {"error": "not found"})
         kinds = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
                  ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2"}
-        self._send(200, f.read_bytes(), kinds.get(f.suffix, "application/octet-stream"))
+        body = f.read_bytes()
+        if f.suffix == ".html":  # a changed script or style gets a new address, so no cache serves the old one
+            body = re.sub(rb'(src|href)="/([\w/.-]+\.(?:js|css))"', lambda m: m.group(0)[:-1] + b"?v=" + hashlib.sha256(
+                (STATIC / m.group(2).decode()).read_bytes()).hexdigest()[:10].encode() + b'"', body)
+        self._send(200, body, kinds.get(f.suffix, "application/octet-stream"))
 
     def do_POST(self):
         fn = ROUTES.get(self.path)

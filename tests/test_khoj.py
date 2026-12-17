@@ -339,6 +339,16 @@ def test_page_and_scripts_are_served(http):
         assert code == 200 and needle in body
 
 
+def test_every_script_and_style_on_the_page_carries_its_own_content_hash(http):
+    import hashlib
+    import re
+    page = get(http + "/")[1].decode()
+    refs = re.findall(r'(?:src|href)="/([\w/.-]+\.(?:js|css))(?:\?v=(\w+))?"', page)
+    assert len(refs) == 4
+    for name, v in refs:
+        assert v == hashlib.sha256((server.STATIC / name).read_bytes()).hexdigest()[:10], name
+
+
 def test_a_closed_api_answers_503_with_stored_searches(http, monkeypatch):
     server.QCACHE["steel almirah"] = np.eye(1, 8, dtype=np.float32)[0]
 

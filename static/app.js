@@ -119,6 +119,11 @@ function render(results, heading, weak) {
     const gem = li.querySelector(".gem");
     gem.textContent = T("doc");
     if (t.pdf) gem.href = t.pdf; else gem.remove();
+    const pb = li.querySelector(".pb");
+    if (t.open && ["eligible", "eligible_with_exemption", "needs_review"].includes(t.verdict)) {
+      pb.textContent = T("pb");
+      pb.href = "https://pakkabid.ramyaventures.in/?from=khoj&bid=" + encodeURIComponent(t.bid_no);
+    } else pb.remove();
     const box = li.querySelector(".checks");
     let english = false;
     for (const k of t.checks) {
