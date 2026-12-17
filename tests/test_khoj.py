@@ -57,6 +57,7 @@ def offline(monkeypatch, tmp_path):
     monkeypatch.setattr(server, "CACHE", tmp_path / "cache.npz")
     monkeypatch.setattr(server, "QCACHE", {})
     monkeypatch.setattr(server, "DOWN", {"until": 0.0})
+    monkeypatch.setattr(server, "SEEN", {})
 
 
 def fake_embed(vec):
@@ -235,6 +236,42 @@ def test_param_down_gives_a_plain_message_and_cached_searches_still_work(monkeyp
     with pytest.raises(server.Closed):
         server.search({"q": "another new one"})
     assert len(tries) == 1  # Param is skipped for a while after it failed, so the fallback is instant
+
+
+def test_one_visitor_cannot_spend_the_key_but_stored_searches_still_answer(monkeypatch):
+    embed, calls = fake_embed([1, 0, 0, 0, 0, 0, 0, 0])
+    monkeypatch.setattr(param, "embed", embed)
+    server.CLIENT.ip = "1.1.1.1"
+    for i in range(server.PER_IP[0]):
+        server.search({"q": f"almirah {i}"})
+    with pytest.raises(server.Busy):
+        server.search({"q": "one more"})
+    assert len(calls) == server.PER_IP[0]
+    assert server.search({"q": "almirah 0"})["results"]  # stored: no call, no limit
+    server.CLIENT.ip = "2.2.2.2"
+    server.search({"q": "someone else"})  # another visitor is not blocked
+    assert len(calls) == server.PER_IP[0] + 1
+
+
+def test_the_whole_site_has_a_ceiling_too(monkeypatch):
+    monkeypatch.setattr(param, "embed", fake_embed([1, 0, 0, 0, 0, 0, 0, 0])[0])
+    monkeypatch.setattr(server, "ALL", (3, 3600))
+    for i in range(3):
+        server.CLIENT.ip = f"10.0.0.{i}"
+        server.search({"q": f"item {i}"})
+    server.CLIENT.ip = "10.0.0.99"
+    with pytest.raises(server.Busy):
+        server.search({"q": "item new"})
+
+
+def test_long_text_and_long_lists_are_capped(monkeypatch):
+    embed, calls = fake_embed([1, 0, 0, 0, 0, 0, 0, 0])
+    monkeypatch.setattr(param, "embed", embed)
+    with pytest.raises(server.Busy):
+        server.search({"q": "x" * (server.MAX_Q + 1)})
+    assert not calls
+    server.search({"q": "chairs, tables, desks, almirahs, lockers, racks, beds and sofas", "k": 10**6})
+    assert len(calls) == 1 + server.MAX_PARTS
 
 
 def test_off_topic_search_is_flagged_weak(monkeypatch):

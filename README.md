@@ -2,6 +2,8 @@
 
 Find the government tenders that want what you make, by describing your business in your own language.
 
+**Try it:** https://khoj.ramyaventures.in
+
 ![The page in Hindi: steel utensils, with the checks behind one "can bid" verdict](demo/shots/hi-verdict.png)
 
 **In 30 seconds:** a seller types what they make in any Indian language; Param 2 Embedding (the only AI model) finds the GeM tender items that mean the same thing among 41,895 item texts; PakkaBid's written rules say whether the firm can bid, and why, in the seller's language. Right item in the top 5 for 97% of 216 test searches in 9 languages (keyword search: 21%, and 0% in Indian scripts). Clone and run: the index is in the repo, no key needed, and it keeps working after the hackathon API closes. Slides, a demo video and a presenter's script are in [`demo/`](demo/).
@@ -30,7 +32,7 @@ The only AI model anywhere in the product is **Param 2 Embedding** (`param2-embe
 | Test set 3 (offline, once) | `eval/heldout.py` | 50 two-product sentences and their 100 parts | once per text; stored in `eval/heldout_vectors.npz` |
 | Score bands (offline, once) | `eval/bands.py` | 7 searches for things GeM does not buy | twice (once while setting the bands, once for this script); stored in `eval/offtopic_vectors.npz` |
 
-The log also holds calls made while building: `test` (398 texts in 22 requests, 21:08 to 21:19 on 16 December: first probes of the API before any product code used it) and `split-test` (the 786 part vectors embedded while choosing the split rule, then copied into the stored searches).
+The log also holds calls made while building: `test` (398 texts in 22 requests, 21:08 to 21:19 on 16 December: first probes of the API before any product code used it) and `split-test` (the 786 part vectors embedded while choosing the split rule, then copied into the stored searches). The hosted copy's log adds `latency` (3 texts on 17 December: timing Param from inside the server).
 
 Nothing else is a model:
 
@@ -87,8 +89,10 @@ echo "PARAM_API_KEY=<your key>" > .env
 .venv/bin/python eval/eval.py && .venv/bin/python eval/extra.py            # test sets 1 and 2
 .venv/bin/python eval/heldout.py && .venv/bin/python eval/bands.py         # test set 3, score bands
 .venv/bin/python pack.py                                                   # index/
-.venv/bin/python -m pytest tests                                           # 33 tests, offline
+.venv/bin/python -m pytest tests                                           # 36 tests, offline
 ```
+
+**The hosted copy** at https://khoj.ramyaventures.in is this repo in a container ([`deploy/`](deploy/)) behind a Cloudflare tunnel, with the key in an env file on the server. Because every new search spends the key, the server allows each visitor 20 new searches in 10 minutes and the whole site 300 in an hour, takes at most 300 letters and embeds at most 4 parts of one sentence; stored searches are never limited.
 
 **After the API closes** (17 Dec, 6 pm) a new search cannot be embedded. The page then says so in the seller's language and offers the stored searches closest in spelling (letter-triple overlap, no model), each one click away. Every example, every sentence of test sets 1 and 2 and every demo sentence is stored.
 

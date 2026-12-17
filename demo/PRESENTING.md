@@ -9,7 +9,7 @@ What is here:
 
 ## Before going on stage
 
-1. `cd ~/embeddathon && .venv/bin/python server.py` and open http://127.0.0.1:8790
+1. Open https://khoj.ramyaventures.in (the hosted copy). If the venue network blocks it, run `cd ~/embeddathon && .venv/bin/python server.py` and open http://127.0.0.1:8790 instead
 2. Click one example chip so the index is warm (first search loads the PDF verdict data)
 3. After 6 pm on 17 Dec the API is closed: only stored searches run. Use the example chips, or type one of the sentences in `demo/seed_queries.json`. Anything else shows the "closest stored searches" message, which is itself worth showing once
 4. Keep the video open in a second window in case the live page fails

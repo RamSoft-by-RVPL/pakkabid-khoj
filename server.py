@@ -139,6 +139,28 @@ def nearest_stored(q, n=6):
 
 DOWN = {"until": 0.0}  # after a failed call, skip Param for a while so the fallback answers at once
 
+MAX_Q, MAX_PARTS, MAX_K = 300, 4, 50
+PER_IP, ALL = (20, 600), (300, 3600)  # new Param calls: 20 per visitor in 10 min, 300 for everyone in an hour
+SEEN = {}  # visitor (or "*") -> times of their recent new Param calls
+CLIENT = threading.local()
+
+
+class Busy(RuntimeError):
+    """Too many new searches; stored ones still answer."""
+
+
+def spend():
+    """Count one new Param call against this visitor and the whole site, or refuse it."""
+    now = time.time()
+    with LOCK:
+        for who, (n, win) in ((getattr(CLIENT, "ip", "?"), PER_IP), ("*", ALL)):
+            SEEN[who] = [t for t in SEEN.get(who, ()) if now - t < win]
+            if len(SEEN[who]) >= n:
+                raise Busy("Too many new searches in a short time. Please wait a few minutes; searches made "
+                           "before still answer at once.")
+        for who in (getattr(CLIENT, "ip", "?"), "*"):
+            SEEN[who].append(now)
+
 
 def query_vector(q):
     """Param's vector for the seller's words; a search seen before reuses its stored vector.
@@ -147,6 +169,7 @@ def query_vector(q):
         return QCACHE[q]
     if time.time() < DOWN["until"]:
         raise Closed(nearest_stored(q))
+    spend()
     try:
         v = param.embed([q], kind="query", retries=2, timeout=15)[0]
     except Exception as e:
@@ -162,15 +185,17 @@ def search(body):
     q = (body.get("q") or "").strip()
     if not q:
         return {"results": []}
+    if len(q) > MAX_Q:
+        raise Busy(f"Please describe what you make in at most {MAX_Q} letters.")
     qv = query_vector(q)
     sims = VECS @ qv
-    k = int(body.get("k", 20))
+    k = min(int(body.get("k", 20)), MAX_K)
     res = ranked(sims, body, k)
     head, seen = res[:KEEP], {c["id"] for c in res[:KEEP]}
-    for p in parts(q):  # a sentence that lists several products: each one's best tender comes next
+    for p in parts(q)[:MAX_PARTS]:  # a sentence that lists several products: each one's best tender comes next
         try:
             pv = query_vector(p)
-        except Closed:
+        except (Closed, Busy):
             continue
         best = ranked(VECS @ blend(qv, pv), body, 1)
         if best and best[0]["id"] not in seen:
@@ -184,7 +209,7 @@ def similar(body):
     """Tenders that ask for the same things as this one: its item vectors, no new model call."""
     n = int(body["id"])
     sims = (VECS @ VECS[TENDERS[n]["vecs"]].T).max(axis=1)
-    return {"results": ranked(sims, body, int(body.get("k", 10)), {n})}
+    return {"results": ranked(sims, body, min(int(body.get("k", 10)), MAX_K), {n})}
 
 
 def meta(body):
@@ -236,11 +261,14 @@ class Handler(BaseHTTPRequestHandler):
         fn = ROUTES.get(self.path)
         if not fn:
             return self._send(404, {"error": "not found"})
+        CLIENT.ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
             self._send(200, fn(body))
         except Closed as e:
             self._send(503, {"error": str(e), "near": e.near})
+        except Busy as e:
+            self._send(429, {"error": str(e)})
         except Exception as e:
             self._send(500, {"error": str(e) if isinstance(e, RuntimeError) else f"{type(e).__name__}: {e}"})
 

@@ -16,3 +16,5 @@ data/query_cache.npz
 JUDGING.md
 demo/khoj-video/AGENTS.md
 demo/khoj-video/CLAUDE.md
+deploy/khoj.env
+deploy/data/

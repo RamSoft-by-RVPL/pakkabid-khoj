@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+data/gem
+data/bids.jsonl
+data/index
+demo
+eval
+tests
+**/__pycache__
+*.bak-*
